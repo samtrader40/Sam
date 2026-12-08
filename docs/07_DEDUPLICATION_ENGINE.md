@@ -12,8 +12,10 @@ Canonical URL, provider/organizer, external ID, normalized title, dates/deadline
 ## Workflow
 Normalize URLs, titles, entities, and dates; check exact identifiers; retrieve candidate matches; compute explainable signals; apply thresholds calibrated on labeled examples; auto-link only high-certainty duplicates; route borderline cases to review; preserve all source links; record merge/split decisions and allow audited reversal.
 
-## Canonical record
-Stable ID, preferred title, normalized fields, lifecycle status, first/last seen times, and linked source observations. Prefer primary-source values; retain conflicting values with provenance rather than erasing them.
+## Canonical record and evidence model
+A canonical item represents the real-world opportunity, publication, event, policy, or development. A source observation is an immutable capture/extraction from a registered source at a particular time. One canonical item may link to many observations through an association record that records evidence role and linkage history. Source observations are never deleted as a side effect of merging.
+
+Keep source, observation, and canonical item identities distinct. A changed deadline or eligibility value creates a new fact/version with provenance; do not overwrite prior evidence. Preserve conflicting values until resolved.
 
 ## Updates and recurrence
 A changed deadline or material update may update the same item with version history. A new annual edition, cohort, or event occurrence is a new item linked to a series/entity. Expired items remain archived.

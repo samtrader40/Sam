@@ -1,28 +1,39 @@
 # Classification and Scoring Framework
 
-## Taxonomy
-Item types: opportunity, research, publication, conference, event, announcement, initiative, policy, report, news_development.
+## Three distinct classification layers
+1. Item type: what the record is.
+2. Topic taxonomy: what the record concerns; multiple topics may apply.
+3. Assessment dimensions: how relevant, credible, significant, and time-sensitive it is.
 
-Topic domains: climate, mitigation, adaptation, sustainability, biodiversity, ecosystems, conservation, pollution, waste, environmental health, One Health, environmental microbiology, water, energy, food systems, governance, education and capacity building.
+Do not use a topic as an item type or an assessment score as a category.
 
-Opportunity subtypes: scholarship, grant, fellowship, research position, internship, training, award, call for papers, funding call, professional program.
+## Item types
+opportunity, research, publication, conference, event, announcement, initiative, policy, report, news_development.
+
+Opportunity subtypes include scholarship, grant, fellowship, research position, internship, training, award, call for papers, funding call, and professional program.
+
+## Topic domains
+climate; mitigation; adaptation; sustainability; biodiversity; ecosystems; conservation; pollution; waste; environmental health; One Health; environmental microbiology; water; energy; food systems; governance; education and capacity building. Taxonomy expands only through governed, versioned changes.
 
 ## Classification rules
-Use controlled identifiers, not free-text labels, as canonical categories. Store model suggestion, confidence, evidence, taxonomy version, and human override separately. Multiple topics are allowed. Unclear cases remain needs_review.
+Use stable controlled identifiers. Store assigned labels, evidence, taxonomy version, origin (rule/model/human), confidence where applicable, and human override history. Multiple topics are allowed. Unclear cases remain explicitly unclassified or needs_review. AI suggestions do not constitute final verification.
 
-## Separate scores (0–100)
-- Relevance: fit to SAM scope and intended audience.
-- Source confidence: authority and evidence quality of supporting sources.
-- Importance: likely significance of the item.
-- Urgency: time sensitivity, especially deadlines and imminent events.
+## Separate assessment dimensions (0–100 where measurable)
+- Relevance: fit to SAM scope, intended audiences, geographic coverage, and practical usefulness.
+- Source confidence: quality and authority of evidence supporting the record; distinct from a source's static authority tier.
+- Importance: likely environmental, scientific, institutional, or opportunity significance, based on evidence.
+- Urgency: time sensitivity, such as a verified closing deadline or imminent event.
 
-Keep dimensions separate; do not combine into a single score until weights are evaluated and approved.
+These dimensions remain separate in storage, APIs, and reporting. No weighted aggregate score, universal ranking number, or fixed numeric priority threshold is approved at this stage.
 
-## Factors
-Relevance: topic match, geography, audience, actionability. Source confidence: source tier, primary evidence, corroboration, correction history. Importance: impact, novelty, scale, institutional significance. Urgency: time remaining, deadline certainty, event proximity.
+## Separate opportunity-completeness indicator
+Track eligibility-information completeness independently from relevance and importance. Suggested components: target audience known, nationality/geography restrictions known, academic/professional requirements known, funding/benefit details known, deadline known, and official application route available. Use complete, partial, insufficient, or unknown. Missing information must be visible; it must not automatically be treated as ineligibility.
 
-## Missing data and calibration
-Missing deadlines do not imply low relevance. Unknown values remain unknown, not arbitrary zeroes. Every score has an explanation and version. Calibrate thresholds on reviewed examples and monitor bias toward English-language or highly indexed sources.
+## Evidence and missing data
+Each dimension stores value or unknown, rationale, evidence references, method, assessment version, and timestamp. Missing values are not silently converted to zero. A missing deadline does not imply low relevance; an uncertain deadline must not create artificial urgency. Monitor bias toward English-language and highly indexed sources.
 
-## Priority and reporting
-Proposed labels: critical, high, standard, low. Numeric thresholds remain unset until evaluation and operational review. High-impact alerts require human approval unless a narrow rule is explicitly approved. Initial digest ordering prioritizes opportunities and research while allowing exceptional urgency/importance to elevate developments.
+## Editorial priority
+Initial editorial preference is opportunities and research, with exceptional urgency or importance allowed to elevate other developments. This is a configurable editorial rule, not a mathematical aggregate. Reports show concise reasons for ordering and must not imply scores are objective scientific measurements.
+
+## Calibration and governance
+Begin with explainable rules and reviewer judgments. Build a labeled evaluation set across item types, languages, and regions. Evaluate consistency, ranking usefulness, calibration, and bias before setting thresholds or considering any combined score. Changes require versioning and documented approval.

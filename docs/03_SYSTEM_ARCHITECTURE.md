@@ -8,13 +8,18 @@ Source Registry → Scheduler/Run Manager → Source Adapters → Raw Capture �
 
 Raw captures and canonical records are distinct. Reprocessing should be possible without recollecting source pages where lawful and practical.
 
+## Accepted architecture decisions
+- ADR-001 — Database: PostgreSQL is the selected authoritative relational database.
+- ADR-002 — Scoring: relevance, source confidence, importance, and urgency remain separate. No aggregate score or numeric thresholds are approved yet.
+- ADR-003 — Telegram: mixed publication policy. Deterministic gates permit automatic publication of eligible low-risk records; uncertain, conflicting, high-impact, or flagged records require human approval.
+
 ## Components
 - Source Registry: source metadata and collection policy.
 - Scheduler: triggers jobs and controls concurrency.
 - Adapters: RSS/Atom, documented APIs, HTML, and permitted browser-rendered pages only where necessary.
 - Processing: parsing, normalization, validation, matching, classification, scoring, and summarization.
 - Review: human decisions and overrides.
-- Storage: relational database for canonical entities and audit metadata.
+- Storage: PostgreSQL relational source of truth for source registry, observations, canonical items, evidence, versions, reviews, reports, and delivery/audit metadata.
 - Delivery: report generation and Telegram integration.
 - Interfaces: API and dashboard over a permission-checked service layer.
 - Observability: logs, metrics, health checks, and alerts.

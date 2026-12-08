@@ -1,6 +1,8 @@
 # Deployment and Operations
 
 ## Principles
+Prefer simple, reproducible deployment with minimal moving parts. PostgreSQL is the selected authoritative relational database. Initial production topology may be one application/scheduler deployment and PostgreSQL, subject to operational feasibility.
+
 Prefer simple, reproducible deployment with minimal moving parts. Initial production topology may be one application/scheduler deployment and PostgreSQL, subject to operational feasibility.
 
 ## Environments
@@ -16,6 +18,8 @@ Potential artifacts include project metadata and lockfile, Dockerfile, compose c
 Review changes → run tests/security checks → build artifact → apply backward-compatible migrations → deploy → health checks → monitor → document. Maintain rollback instructions and backup before risky migrations.
 
 ## Backup and recovery
+Define backup frequency, retention, encryption, access controls, and restore tests for PostgreSQL and associated retained evidence. A backup is not reliable until restoration has been tested. Define recovery point/time objectives before production. Use reviewed, versioned migrations and take appropriate backups before risky schema changes.
+
 Define backup frequency, retention, encryption, access controls, and restore tests. A backup is not reliable until restoration has been tested. Define recovery point/time objectives before production.
 
 ## Runbooks

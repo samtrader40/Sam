@@ -9,7 +9,8 @@ Include timestamp, severity, environment, component, source/run/item/report IDs,
 ## Metrics
 - Source: last successful run, failure rate, latency, discovered items, parser-empty rate.
 - Pipeline: candidates processed, validation failures, review queue size/age, duplicate proposals/reversals.
-- Quality: freshness, required-field completeness, source-tier distribution, date conflicts.
+- Quality: freshness, required-field completeness, source-tier distribution, date conflicts, extraction-confidence distribution, claim-verification outcomes, review-state backlog, and separate score distributions.
+- PostgreSQL: connection saturation, query latency, storage growth, migration status, backup age, and restore-test results.
 - Reporting: reports generated, items included, publication delays.
 - Telegram: delivery success/failure, retries, rate limits, duplicate suppression.
 - Infrastructure: CPU, memory, disk, database connections, backup age.

@@ -15,6 +15,8 @@ Prove records are traceable, correctly processed, non-duplicative, safely publis
 Maintain sanitized, versioned fixtures for official calls, research, event pages, policies, Arabic/English sources, changed pages, malformed dates, and near-duplicates. Never include credentials or unnecessary personal data.
 
 ## Critical invariants
+Every published item has evidence. Unknown fields are never fabricated. Re-running jobs creates neither duplicate canonical records nor duplicate deliveries. Merges preserve evidence and can be reversed. Conflicts trigger review. Expired/withdrawn records are not shown as active. One failed source does not stop unrelated sources. PostgreSQL migrations preserve referential integrity; transactional updates prevent partial merges or publication. Separate score dimensions remain independently stored and interpretable. Telegram automatic publication is impossible when any required gate fails.
+
 Every published item has evidence. Unknown fields are never fabricated. Re-running jobs creates neither duplicate canonical records nor duplicate deliveries. Merges preserve evidence and can be reversed. Conflicts trigger review. Expired/withdrawn records are not shown as active. One failed source does not stop unrelated sources.
 
 ## Metrics

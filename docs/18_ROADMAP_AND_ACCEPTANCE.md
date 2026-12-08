@@ -13,8 +13,20 @@
 
 Phases may overlap only when dependencies and acceptance evidence permit. Do not skip foundational gates for visible features.
 
+## Accepted architecture baseline
+- PostgreSQL is the authoritative relational database.
+- Source, source observation, and canonical item are distinct entities with traceable evidence links.
+- Material facts and updates retain provenance and history.
+- Source reliability, extraction confidence, claim verification, review state, and lifecycle state are independent.
+- Relevance, source confidence, importance, and urgency remain separate score dimensions; no aggregate score is assumed.
+- Telegram uses mixed publication: deterministic auto-publication for eligible low-risk records and human approval for uncertain, conflicting, high-impact, or flagged records.
+
 ## Acceptance criteria
 - Every active source is registered, reviewed, compliant, and monitored.
+- PostgreSQL schema migrations, constraints, transactions, backups, and restore procedures are tested.
+- A canonical item can link to multiple source observations without losing provenance or version history.
+- Independent status dimensions and separate score dimensions are stored and displayed without conflation.
+- Telegram publication gates are tested for both automatic and human-review paths.
 - Every published item has canonical ID, source evidence, collection timestamp, type, status, and traceable dates.
 - Original and normalized values are distinguishable.
 - Unknown/conflicting facts remain explicit.

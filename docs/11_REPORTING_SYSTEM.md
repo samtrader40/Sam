@@ -19,6 +19,8 @@ Daily Intelligence Brief; Weekly Intelligence Summary; Monthly Trends Report; Pr
 Use clear Modern Standard Arabic. Preserve official English titles and organization names where useful. Keep summaries concise and neutral. Distinguish announcement date from deadline and event date. Use unambiguous dates and timezone where relevant. Do not imply endorsement or guaranteed eligibility.
 
 ## Inclusion and ordering
+Only records passing the publication gate are included. Apply taxonomy, relevance, source confidence, importance, urgency, freshness, and duplicate suppression. Keep the four score dimensions separately interpretable; do not collapse them into a single unexplained ranking number. Initial editorial ordering may prioritize opportunities and research, while exceptional urgency or importance can elevate another category. Do not fill reports with low-value items to meet a quota. If no qualifying item exists, say so.
+
 Only records passing the publication gate are included. Apply taxonomy, relevance, source confidence, importance, urgency, freshness, and duplicate suppression. Do not fill reports with low-value items to meet a quota. If no qualifying item exists, say so.
 
 ## Corrections and traceability

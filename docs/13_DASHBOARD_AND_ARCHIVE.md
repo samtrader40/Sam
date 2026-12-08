@@ -7,9 +7,13 @@ Provide a searchable, auditable view of published intelligence and operational q
 Overview; Opportunities; Research; Events; Developments and Policy; Sources; Review Queue; Reports Archive; System Health.
 
 ## Search and filters
+Support full-text search and filters by type, topic, geography, language, source, publication date, deadline, event date, verification state, lifecycle status, review state, and separate assessment dimensions.
+
 Support full-text search and filters by type, topic, geography, language, source, publication date, deadline, event date, verification state, and lifecycle status. Results link to record details and original sources.
 
 ## Record detail
+Show canonical fields, original title, Arabic title/summary, dates by type, eligibility, location, source list, claim-level evidence where available, independent source reliability/extraction confidence/claim verification/review/lifecycle states, separate score dimensions and explanations, update history, and correction notes. Distinguish verified facts from AI-generated summaries.
+
 Show canonical fields, original title, Arabic title/summary, dates by type, eligibility, location, source list, verification state, score explanations, update history, and correction notes. Distinguish verified facts from AI-generated summaries.
 
 ## Access control
